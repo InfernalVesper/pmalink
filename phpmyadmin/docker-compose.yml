@@ -1,0 +1,24 @@
+services:
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin
+    restart: unless-stopped
+    environment:
+      # Lets the login page accept an arbitrary server (host:port) instead of
+      # being locked to one preconfigured $cfg['Servers'] entry. Required so the
+      # Pterodactyl "Open in phpMyAdmin" button can deep-link straight to the
+      # panel's Database Host without you maintaining a host<->index mapping.
+      PMA_ARBITRARY: 1
+      UPLOAD_LIMIT: 64M
+    volumes:
+      # Restricts *which* arbitrary hosts are actually allowed to just your
+      # real Database Host, so this container can't be used as an open relay
+      # to connect to any MySQL server on the internet. Fill in the real
+      # host/IP before starting - see config.user.inc.php.
+      - ./config.user.inc.php:/etc/phpmyadmin/config.user.inc.php:ro
+    networks:
+      - npm_default
+
+networks:
+  npm_default:
+    external: true

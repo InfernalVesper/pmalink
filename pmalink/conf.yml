@@ -1,0 +1,37 @@
+info:
+  name: 'phpMyAdmin Link'
+  identifier: 'pmalink'
+  description: 'Adds an "Open in phpMyAdmin" quick-action to the client Databases tab, deep-linked straight to the right database. Login is still required (phpMyAdmin removed URL credential prefill in 4.9.0).'
+  flags: ''
+  version: '1.0'
+  target: 'beta-2026-06' # confirm with `blueprint -version` on the panel before install
+  author: 'Eric'
+  icon: ''
+  website: ''
+
+admin:
+  view: 'admin/view.blade.php'
+  controller: 'admin/controller.php'
+  css: ''
+  wrapper: ''
+
+dashboard:
+  css: ''
+  wrapper: ''
+  components: 'components'
+
+data:
+  directory: ''
+  public: ''
+  console: ''
+
+requests:
+  views: ''
+  app: '' # no longer used - client route is a self-contained closure now, see clientroutes.php
+  routers:
+    application: ''
+    client: 'clientroutes.php'
+    web: ''
+
+database:
+  migrations: 'migrations'
